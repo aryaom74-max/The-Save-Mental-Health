@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refleksi Diri — Feeling Today</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{{ url_for('complaint') }}" class="brand">🌿 Feeling Today</a>
+    <div class="nav-links">
+      <a href="{{ url_for('complaint') }}">Catat Mood</a>
+      <a href="{{ url_for('reflection') }}">Refleksi Diri</a>
+      <a href="{{ url_for('history') }}">Riwayat</a>
+      <a href="{{ url_for('logout') }}">Keluar</a>
+    </div>
+  </nav>
+
+  <div class="card">
+    <h1>📝 Refleksi Diri</h1>
+    <p class="subtitle">Tuliskan pikiranmu secara bebas (maksimal 400 kata). Gunakan pertanyaan panduan berikut jika bingung mulai dari mana:</p>
+
+    <ul class="clean-list">
+      {% for p in panduan %}
+        <li>{{ p }}</li>
+      {% endfor %}
+    </ul>
+
+    {% if sukses %}<div class="success">{{ sukses }}</div>{% endif %}
+    {% if error %}<div class="error" style="margin-bottom: 12px;">{{ error }}</div>{% endif %}
+
+    <form method="POST">
+      <div class="form-group">
+        <label for="isi_refleksi">Catatan Refleksimu</label>
+        <textarea id="isi_refleksi" name="isi_refleksi" rows="6" placeholder="Tulis refleksi dirimu di sini..."></textarea>
+      </div>
+      <button type="submit" class="btn">Simpan Refleksi</button>
+    </form>
+
+    <h2>Catatan Refleksi Sebelumnya</h2>
+    {% if riwayat %}
+      {% for item in riwayat|reverse %}
+        <div class="history-item">
+          <div class="meta">{{ item.timestamp }}</div>
+          <p>{{ item.isi }}</p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="subtitle">Belum ada catatan refleksi yang tersimpan.</p>
+    {% endif %}
+  </div>
+</body>
+</html>
