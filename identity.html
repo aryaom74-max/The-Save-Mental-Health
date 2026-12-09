@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Identitas Pengguna — Feeling Today</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>Kenalan Dulu, Yuk</h1>
+    <p class="subtitle">Data ini digunakan untuk menyesuaikan pendampingan emosionalmu.</p>
+
+    <form method="POST">
+      <div class="form-group">
+        <label for="username">Nama Panggilan / Username</label>
+        <input type="text" id="username" name="username" value="{{ values.username }}">
+        {% if errors.username %}<div class="error">{{ errors.username }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="prodi">Program Studi</label>
+        <input type="text" id="prodi" name="prodi" value="{{ values.prodi }}" placeholder="Contoh: Teknologi Informasi">
+        {% if errors.prodi %}<div class="error">{{ errors.prodi }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="umur">Umur</label>
+        <input type="number" id="umur" name="umur" value="{{ values.umur }}">
+        {% if errors.umur %}<div class="error">{{ errors.umur }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="univ">Universitas</label>
+        <input type="text" id="univ" name="univ" value="{{ values.univ }}" placeholder="Contoh: Universitas Muhammadiyah Yogyakarta">
+        {% if errors.univ %}<div class="error">{{ errors.univ }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password (minimal 6 karakter)</label>
+        <input type="password" id="password" name="password">
+        {% if errors.password %}<div class="error">{{ errors.password }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="password2">Konfirmasi Password</label>
+        <input type="password" id="password2" name="password2">
+        {% if errors.password2 %}<div class="error">{{ errors.password2 }}</div>{% endif %}
+      </div>
+
+      <button type="submit" class="btn">Lanjut</button>
+    </form>
+  </div>
+</body>
+</html>
