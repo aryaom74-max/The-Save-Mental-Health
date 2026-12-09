@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catat Mood & Keluhan — Feeling Today</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{{ url_for('complaint') }}" class="brand">🌿 Feeling Today</a>
+    <div class="nav-links">
+      <a href="{{ url_for('complaint') }}">Catat Mood</a>
+      <a href="{{ url_for('reflection') }}">Refleksi Diri</a>
+      <a href="{{ url_for('history') }}">Riwayat</a>
+      <a href="{{ url_for('logout') }}">Keluar</a>
+    </div>
+  </nav>
+
+  <div class="card">
+    <div class="quote-box">
+      <strong>Pesan Hari Ini:</strong> “{{ quote }}”
+    </div>
+
+    <h1>Bagaimana Perasaanmu Hari Ini?</h1>
+    <p class="subtitle">Pilih emosi yang paling menggambarkan kondisimu saat ini.</p>
+
+    <form method="POST">
+      <div class="form-group">
+        <label for="mood_ikon">Pilih Mood Utama</label>
+        <select id="mood_ikon" name="mood_ikon">
+          <option value="senang" {% if values.mood_ikon == 'senang' %}selected{% endif %}>😊 Senang</option>
+          <option value="sedih" {% if values.mood_ikon == 'sedih' %}selected{% endif %}>😢 Sedih</option>
+          <option value="kecewa" {% if values.mood_ikon == 'kecewa' %}selected{% endif %}>😞 Kecewa</option>
+          <option value="marah" {% if values.mood_ikon == 'marah' %}selected{% endif %}>😠 Marah</option>
+          <option value="kesal" {% if values.mood_ikon == 'kesal' %}selected{% endif %}>😤 Kesal</option>
+          <option value="bosan" {% if values.mood_ikon == 'bosan' %}selected{% endif %}>😐 Bosan</option>
+        </select>
+        {% if errors.mood_ikon %}<div class="error">{{ errors.mood_ikon }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="keluhan">Ceritakan Singkat Keluhan atau Pikiranmu</label>
+        <textarea id="keluhan" name="keluhan" rows="4" placeholder="Tulis apa yang sedang kamu rasakan...">{{ values.keluhan }}</textarea>
+        {% if errors.keluhan %}<div class="error">{{ errors.keluhan }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="tidur">Durasi Tidur Semalam (Jam)</label>
+        <input type="number" step="0.5" id="tidur" name="tidur" value="{{ values.tidur }}" placeholder="Contoh: 6.5">
+        {% if errors.tidur %}<div class="error">{{ errors.tidur }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="nyaman">Tingkat Kenyamanan Batin (0 – 100): <span id="nyamanVal">{{ values.nyaman }}</span></label>
+        <input type="range" id="nyaman" name="nyaman" min="0" max="100" value="{{ values.nyaman }}"
+               oninput="document.getElementById('nyamanVal').textContent = this.value">
+      </div>
+
+      <button type="submit" class="btn">Lihat Hasil & Rekomendasi</button>
+    </form>
+  </div>
+</body>
+</html>
