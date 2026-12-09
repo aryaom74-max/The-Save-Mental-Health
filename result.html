@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hasil — Save Mental Health</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app">
+    <section class="screen" aria-live="polite">
+      <div class="result-head">
+        <span class="emoji-big" aria-hidden="true">{{ data.emoji }}</span>
+        <h2>{{ data.title }}</h2>
+        <p class="lead">{{ data.summary }}</p>
+      </div>
+
+      <div class="meter" role="meter" aria-label="Tingkat kenyamanan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ data.nyaman }}">
+        <span style="width: {{ data.nyaman }}%;"></span>
+      </div>
+      <div class="meter-cap"><span>Tingkat kenyamanan</span><span>{{ data.nyaman }}%</span></div>
+
+      <div class="note-title">Saran untuk kamu</div>
+      <div class="advice">
+        <ul>
+          {% for item in data.advice %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <p class="encourage">{{ data.username }}, {{ data.encourage }}</p>
+      <p class="sos">Jika perasaanmu terasa berat terus-menerus, bicarakan dengan orang yang kamu percaya atau konsultasikan dengan psikolog di kampus. Dalam kondisi darurat, hubungi 112.</p>
+
+      <div class="actions">
+        <a class="btn" href="{{ url_for('complaint') }}">Isi keluhan lagi</a>
+        <a class="btn quiet" href="{{ url_for('logout') }}">Keluar</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
