@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Emosi — Feeling Today</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{{ url_for('complaint') }}" class="brand">🌿 Feeling Today</a>
+    <div class="nav-links">
+      <a href="{{ url_for('complaint') }}">Catat Mood</a>
+      <a href="{{ url_for('reflection') }}">Refleksi Diri</a>
+      <a href="{{ url_for('history') }}">Riwayat</a>
+      <a href="{{ url_for('logout') }}">Keluar</a>
+    </div>
+  </nav>
+
+  <div class="card">
+    <h1>📊 Riwayat Pemantauan Emosi ({{ username }})</h1>
+    <p class="subtitle">Rekam jejak kondisi emosional dan jurnal refleksimu.</p>
+
+    <h2>Riwayat Mood Harian</h2>
+    {% if riwayat.mood %}
+      {% for m in riwayat.mood|reverse %}
+        <div class="history-item">
+          <div class="meta">{{ m.timestamp }} &bull; Tidur: {{ m.tidur }} jam &bull; Kenyamanan: {{ m.nyaman }}/100</div>
+          <p><span class="badge">{{ m.mood_ikon }}</span> &nbsp; {{ m.catatan }}</p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="subtitle">Belum ada data mood yang dicatat.</p>
+    {% endif %}
+
+    <h2>Riwayat Refleksi Diri</h2>
+    {% if riwayat.refleksi %}
+      {% for r in riwayat.refleksi|reverse %}
+        <div class="history-item">
+          <div class="meta">{{ r.timestamp }}</div>
+          <p>{{ r.isi }}</p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="subtitle">Belum ada catatan refleksi.</p>
+    {% endif %}
+  </div>
+</body>
+</html>
